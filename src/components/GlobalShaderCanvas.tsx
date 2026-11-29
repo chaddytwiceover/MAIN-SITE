@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import * as THREE from 'three'
 
-// Custom GLSL Background Shaders
+// Fullscreen Liquid Chrome / Mercury Silk Background Shaders
 const vertexShader = `
 varying vec2 vUv;
 
@@ -23,7 +23,6 @@ uniform vec2 uPointer;
 uniform float uRouteIntensity;
 varying vec2 vUv;
 
-// Simplex/Perlin-style hash & noise for smooth performance
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
@@ -42,15 +41,15 @@ float noise(vec2 p) {
   );
 }
 
-// 4-octave Fractional Brownian Motion
 float fbm(vec2 p) {
   float value = 0.0;
   float amplitude = 0.5;
+  mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
 
   for (int i = 0; i < 4; i++) {
     value += amplitude * noise(p);
-    p *= 2.08;
-    amplitude *= 0.48;
+    p = rot * p * 2.02;
+    amplitude *= 0.5;
   }
 
   return value;
@@ -59,49 +58,69 @@ float fbm(vec2 p) {
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
   vec2 pointer = (uPointer - 0.5) * vec2(uResolution.x / uResolution.y, 1.0);
-  
-  // Interactive subtle pointer proximity
+
+  // Domain-warped liquid metal flow (subtle, slow, architectural)
+  vec2 q = vec2(
+    fbm(uv * 1.45 + vec2(uTime * 0.035, -uTime * 0.02)),
+    fbm(uv * 1.45 + vec2(5.2, 1.3) + vec2(-uTime * 0.025, uTime * 0.03))
+  );
+
+  vec2 r = vec2(
+    fbm(uv * 1.8 + 2.4 * q + vec2(1.7, 9.2) + uTime * 0.02),
+    fbm(uv * 1.8 + 2.4 * q + vec2(8.3, 2.8) - uTime * 0.018)
+  );
+
+  float liquid = fbm(uv * 1.6 + 2.2 * r);
+
+  // Anisotropic metallic sheen bands (shiny suit satin/chrome fold effect)
+  float fold = sin((uv.x * 2.6 - uv.y * 1.4) + liquid * 5.2 + uTime * 0.14);
+  float specular = pow(smoothstep(0.35, 1.0, abs(fold)), 6.0);
+  float satinSheen = smoothstep(0.15, 0.85, liquid) * 0.055;
+
+  // Interactive studio spotlight reflection following pointer
   float pointerDist = length(uv - pointer);
-  float pointerGlow = 0.018 / max(pointerDist * 1.5 + 0.1, 0.08);
+  float studioLight = exp(-pointerDist * 2.4) * (0.065 + specular * 0.14);
 
-  // Evolving soft wave movement
-  float wave = fbm(uv * 2.2 + vec2(uTime * 0.02, -uTime * 0.015));
-  float ridge = abs(sin((uv.x + wave * 0.25) * 4.0 + uTime * 0.15));
-  float beam = smoothstep(0.92, 0.4, ridge) * 0.045;
+  // Sleek obsidian & liquid platinum palette
+  vec3 obsidian = vec3(0.027, 0.027, 0.035);      // #070709 base
+  vec3 brushedSilver = vec3(0.76, 0.80, 0.86);    // Brushed metallic highlight
+  vec3 platinumWhite = vec3(0.96, 0.98, 1.0);     // Crisp studio specular
+  vec3 iceChrome = vec3(0.68, 0.86, 0.96);        // Whisper of cool chrome dispersion
 
-  // Pure Site Palette Tokens
-  vec3 ink = vec3(0.0392, 0.0392, 0.0392);       // Strict #0A0A0A base canvas
-  vec3 neon = vec3(0.478, 1.0, 0.824);          // #7AFFD2 subtle highlight
-  vec3 lime = vec3(0.839, 1.0, 0.361);          // #D6FF5C pointer accent
+  vec3 color = obsidian;
+  color += brushedSilver * satinSheen * uRouteIntensity;
+  color += mix(brushedSilver, iceChrome, r.x) * specular * 0.065 * uRouteIntensity;
+  color += mix(platinumWhite, iceChrome, 0.25) * studioLight * uRouteIntensity;
 
-  // Clean uniform base with delicate micro-shimmer
-  vec3 color = ink;
-  color += neon * beam * uRouteIntensity;
-  color += lime * pointerGlow * uRouteIntensity;
+  // Subtle top-down studio vignette
+  float vignette = 1.0 - smoothstep(0.35, 1.35, length(uv * vec2(0.85, 1.0)));
+  color *= mix(0.72, 1.08, vignette);
 
   gl_FragColor = vec4(color, 1.0);
 }
 `
 
-// Particle Shaders
+// Minimalist Platinum Dust Particle Shaders
 const particleVertexShader = `
 uniform float uTime;
 uniform vec2 uPointer;
 attribute float aSeed;
 attribute float aSize;
 varying float vSeed;
+varying float vAlpha;
 
 void main() {
   vSeed = aSeed;
   vec3 pos = position;
-  
-  // Gentle floating drift
-  pos.z += sin(uTime * 0.5 + aSeed * 10.0) * 0.12;
-  pos.x += (uPointer.x - 0.5) * 0.12 * sin(aSeed * 20.0);
-  pos.y += (uPointer.y - 0.5) * 0.12 * cos(aSeed * 16.0);
+
+  // Slow weightless drift
+  pos.z += sin(uTime * 0.35 + aSeed * 12.0) * 0.14;
+  pos.x += (uPointer.x - 0.5) * 0.16 * (0.4 + aSeed * 0.6);
+  pos.y += (uPointer.y - 0.5) * 0.16 * (0.4 + aSeed * 0.6);
 
   vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-  gl_PointSize = (aSize + aSeed * 3.0) * (1.0 / -mvPosition.z);
+  gl_PointSize = (aSize + aSeed * 2.2) * (1.0 / -mvPosition.z);
+  vAlpha = 0.18 + 0.24 * sin(uTime * 0.9 + aSeed * 20.0);
   gl_Position = projectionMatrix * mvPosition;
 }
 `
@@ -109,17 +128,19 @@ void main() {
 const particleFragmentShader = `
 precision highp float;
 varying float vSeed;
+varying float vAlpha;
 
 void main() {
   vec2 uv = gl_PointCoord - 0.5;
   float dist = length(uv);
   if (dist > 0.5) discard;
-  
+
   float mask = smoothstep(0.5, 0.0, dist);
-  
-  // Blend between neon cyan and lime based on seed
-  vec3 color = mix(vec3(0.839, 1.0, 0.361), vec3(0.478, 1.0, 0.824), vSeed);
-  gl_FragColor = vec4(color, mask * 0.42);
+  mask = pow(mask, 1.6);
+
+  // Pure platinum white to cool silver tint
+  vec3 color = mix(vec3(0.78, 0.83, 0.90), vec3(1.0, 1.0, 1.0), vSeed);
+  gl_FragColor = vec4(color, mask * vAlpha);
 }
 `
 
@@ -128,7 +149,7 @@ export default function GlobalShaderCanvas() {
   const pathname = usePathname()
   const isGamePage = pathname.startsWith('/lab/') && pathname !== '/lab/'
   const hideCanvas = isGamePage
-  const intensityTargetRef = useRef<number>(0.85)
+  const intensityTargetRef = useRef<number>(1.0)
   const uniformsRef = useRef<{
     uTime: { value: number }
     uResolution: { value: THREE.Vector2 }
@@ -136,9 +157,8 @@ export default function GlobalShaderCanvas() {
     uRouteIntensity: { value: number }
   } | null>(null)
 
-  // Keep background atmosphere consistent across all pages
   useEffect(() => {
-    intensityTargetRef.current = 0.85
+    intensityTargetRef.current = pathname === '/' ? 1.0 : 0.72
   }, [pathname])
 
   useEffect(() => {
@@ -155,20 +175,18 @@ export default function GlobalShaderCanvas() {
         powerPreference: 'high-performance',
         preserveDrawingBuffer: false,
       })
-    } catch (e) {
-      console.warn('WebGL initialization fallback:', e)
+    } catch {
       return
     }
 
-    // Limit pixel ratio for mobile / high-DPI GPU efficiency
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
-    renderer.setClearColor(0x0a0a0a, 1)
+    renderer.setClearColor(0x070709, 1)
     renderer.domElement.className = 'fixed inset-0 h-full w-full pointer-events-none'
     mount.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 20)
-    camera.position.z = 2.4
+    const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 20)
+    camera.position.z = 2.6
 
     const uniforms = {
       uTime: { value: 0 },
@@ -178,7 +196,7 @@ export default function GlobalShaderCanvas() {
     }
     uniformsRef.current = uniforms
 
-    // Background GLSL Plane
+    // Background GLSL Liquid Chrome Plane
     const backgroundGeo = new THREE.PlaneGeometry(2, 2)
     const backgroundMat = new THREE.ShaderMaterial({
       vertexShader,
@@ -191,20 +209,20 @@ export default function GlobalShaderCanvas() {
     background.frustumCulled = false
     scene.add(background)
 
-    // Ambient 3D Particle Constellation
-    const particleCount = 320
+    // Minimalist 3D Platinum Dust Field
+    const particleCount = 160
     const positions = new Float32Array(particleCount * 3)
     const seeds = new Float32Array(particleCount)
     const sizes = new Float32Array(particleCount)
 
     for (let i = 0; i < particleCount; i++) {
-      const radius = 0.3 + Math.random() * 2.2
+      const radius = 0.4 + Math.random() * 2.4
       const angle = Math.random() * Math.PI * 2
-      positions[i * 3] = Math.cos(angle) * radius * 1.3
-      positions[i * 3 + 1] = Math.sin(angle) * radius * 0.8
-      positions[i * 3 + 2] = -0.3 - Math.random() * 2.8
+      positions[i * 3] = Math.cos(angle) * radius * 1.4
+      positions[i * 3 + 1] = Math.sin(angle) * radius * 0.9
+      positions[i * 3 + 2] = -0.4 - Math.random() * 2.6
       seeds[i] = Math.random()
-      sizes[i] = 2.5 + Math.random() * 3.0
+      sizes[i] = 1.8 + Math.random() * 2.2
     }
 
     const particleGeo = new THREE.BufferGeometry()
@@ -264,21 +282,18 @@ export default function GlobalShaderCanvas() {
     const render = () => {
       if (isTabVisible) {
         const elapsed = clock.getElapsedTime()
-        uniforms.uTime.value = prefersReducedMotion ? elapsed * 0.05 : elapsed
+        uniforms.uTime.value = prefersReducedMotion ? elapsed * 0.04 : elapsed
 
-        // Smooth pointer interpolation
-        currentPointerX += (targetPointerX - currentPointerX) * 0.05
-        currentPointerY += (targetPointerY - currentPointerY) * 0.05
+        currentPointerX += (targetPointerX - currentPointerX) * 0.045
+        currentPointerY += (targetPointerY - currentPointerY) * 0.045
         uniforms.uPointer.value.set(currentPointerX, currentPointerY)
 
-        // Smooth route intensity interpolation
         uniforms.uRouteIntensity.value +=
           (intensityTargetRef.current - uniforms.uRouteIntensity.value) * 0.05
 
-        // Gentle particle rotation
         if (!prefersReducedMotion) {
-          particles.rotation.z = uniforms.uTime.value * 0.018
-          particles.rotation.x = Math.sin(uniforms.uTime.value * 0.12) * 0.06
+          particles.rotation.z = uniforms.uTime.value * 0.012
+          particles.rotation.x = Math.sin(uniforms.uTime.value * 0.1) * 0.04
         }
 
         renderer.render(scene, camera)
@@ -299,7 +314,6 @@ export default function GlobalShaderCanvas() {
       window.removeEventListener('pointermove', onPointerMove)
       document.removeEventListener('visibilitychange', onVisibilityChange)
 
-      // Clean disposal
       backgroundGeo.dispose()
       backgroundMat.dispose()
       particleGeo.dispose()
