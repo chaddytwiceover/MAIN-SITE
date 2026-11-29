@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { labProjects } from '@/lib/lab-projects'
 import SatelliteClock from '@/components/SatelliteClock'
-import ChromeSculpture from '@/components/ChromeSculpture'
 
 export const metadata: Metadata = {
   title: { absolute: 'twice over — chaddytwiceover' },
@@ -30,35 +29,29 @@ export default function HomePage() {
     <div className="sheet home-page">
       {/* Hero Section */}
       <section className="hero">
-        <div className="hero-content">
-          <div className="hero-meta">
-            <span className="meta-pill">Y2K / SPEC 01</span>
-            <span>webgl stereo</span>
-            <span aria-hidden="true">&bull;</span>
-            <SatelliteClock />
-          </div>
-
-          <h1 className="chrome-masthead">twice over</h1>
-
-          <p className="home-tagline">
-            <span className="tagline-lead">see the world in my eyes / web development.</span>
-            <br />
-            personal lab built with next.js, three.js shaders, and vibes. inspired by the high-fashion liquid platinum restraint of the early 2000s shiny suit era.
-          </p>
-
-          <div className="hero-actions">
-            <Link href="/lab/" className="btn-platinum">
-              <span>Explore Lab</span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-            <a href="#socials" className="btn-wire">
-              <span>Connect</span>
-            </a>
-          </div>
+        <div className="hero-meta">
+          <span className="meta-pill">Y2K / SPEC 01</span>
+          <span>webgl stereo</span>
+          <span aria-hidden="true">&bull;</span>
+          <SatelliteClock />
         </div>
 
-        <div className="hero-stage">
-          <ChromeSculpture />
+        <h1 className="chrome-masthead">twice over</h1>
+
+        <p className="home-tagline">
+          <span className="tagline-lead">see the world in my eyes / web development.</span>
+          <br />
+          personal lab built with next.js, three.js shaders, and vibes. inspired by the high-fashion liquid platinum restraint of the early 2000s shiny suit era.
+        </p>
+
+        <div className="hero-actions">
+          <Link href="/lab/" className="btn-platinum">
+            <span>Explore Lab</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+          <a href="#socials" className="btn-wire">
+            <span>Connect</span>
+          </a>
         </div>
       </section>
 
