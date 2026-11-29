@@ -2,18 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { labProjects } from '@/lib/lab-projects'
 import SatelliteClock from '@/components/SatelliteClock'
+import { SOCIAL_LINKS, SocialIcon } from '@/components/SocialIcons'
 
 export const metadata: Metadata = {
   title: { absolute: 'twice over — chaddytwiceover' },
   description: 'Personal lab site. Sleek retro-futuristic web experiments and games by chaddytwiceover.',
 }
-
-const socials = [
-  { label: 'TikTok', handle: '@chaddytwiceover', href: 'https://www.tiktok.com/@chaddytwiceover' },
-  { label: 'Instagram', handle: '@chaddytwiceover', href: 'https://www.instagram.com/chaddytwiceover/' },
-  { label: 'Twitter / X', handle: '@chaddytwiceover', href: 'https://x.com/chaddytwiceover' },
-  { label: 'GitHub', handle: 'chaddytwiceover', href: 'https://github.com/chaddytwiceover' },
-]
 
 const projectFormats: Record<string, string> = {
   flowerquest: '01 • ARCADE',
@@ -121,7 +115,7 @@ export default function HomePage() {
         </div>
 
         <div className="socials-grid">
-          {socials.map(({ label, handle, href }) => (
+          {SOCIAL_LINKS.map(({ id, label, handle, href }) => (
             <a
               key={href}
               href={href}
@@ -129,9 +123,14 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="social-pill"
             >
-              <div className="social-info">
-                <span className="social-title">{label}</span>
-                <span className="social-handle">{handle}</span>
+              <div className="social-pill-lead">
+                <span className="social-icon-wrap">
+                  <SocialIcon platform={id} />
+                </span>
+                <div className="social-info">
+                  <span className="social-title">{label}</span>
+                  <span className="social-handle">{handle}</span>
+                </div>
               </div>
               <span className="social-arrow" aria-hidden="true">&nearr;</span>
             </a>

@@ -1,27 +1,32 @@
 import type { Metadata } from 'next'
+import { SOCIAL_LINKS, SocialIcon } from '@/components/SocialIcons'
 
 export const metadata: Metadata = {
   title: 'Socials',
   description: 'Find chaddytwiceover around the internet.',
 }
 
-const socials = [
-  { label: 'TikTok', handle: '@chaddytwiceover', href: 'https://www.tiktok.com/@chaddytwiceover' },
-  { label: 'Instagram', handle: '@chaddytwiceover', href: 'https://www.instagram.com/chaddytwiceover/' },
-  { label: 'Twitter / X', handle: '@chaddytwiceover', href: 'https://x.com/chaddytwiceover' },
-  { label: 'GitHub', handle: 'chaddytwiceover', href: 'https://github.com/chaddytwiceover' },
-]
-
 export default function SocialsPage() {
   return (
     <div className="sheet socials">
-      <header className="page-heading"><h1>Socials</h1><p>Different corners, same chaddytwiceover.</p></header>
+      <header className="page-heading">
+        <h1>Socials</h1>
+        <p>Different corners, same chaddytwiceover.</p>
+      </header>
       <ul className="profiles">
-        {socials.map(({ label, handle, href }) => (
+        {SOCIAL_LINKS.map(({ id, label, handle, href }) => (
           <li key={href}>
             <a href={href} target="_blank" rel="noopener noreferrer">
-              <span className="platform">{label}</span>
-              <span className="handle">{handle}</span>
+              <span className="profile-lead">
+                <span className="social-icon-wrap social-icon-lg">
+                  <SocialIcon platform={id} />
+                </span>
+                <span className="platform">{label}</span>
+              </span>
+              <span className="profile-right">
+                <span className="handle">{handle}</span>
+                <span className="social-arrow" aria-hidden="true">&nearr;</span>
+              </span>
             </a>
           </li>
         ))}
