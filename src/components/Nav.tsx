@@ -13,7 +13,10 @@ export default function Nav() {
   const pathname = usePathname()
   return (
     <header className="site-header sheet">
-      <Link className="signature" href="/">chaddytwiceover</Link>
+      <Link className="signature" href="/">
+        <span className="signature-mark" aria-hidden="true" />
+        <span>chaddytwiceover</span>
+      </Link>
       <nav aria-label="Primary navigation">
         {links.map(({ href, label }) => {
           const current = pathname === href || pathname + '/' === href
@@ -24,6 +27,12 @@ export default function Nav() {
             </Link>
           )
         })}
+        <div className="micro-equalizer" title="Stereo Audio Engine" aria-hidden="true">
+          <span className="micro-bar" />
+          <span className="micro-bar" />
+          <span className="micro-bar" />
+          <span className="micro-bar" />
+        </div>
       </nav>
     </header>
   )
