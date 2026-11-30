@@ -11,17 +11,17 @@ export default function SocialsPage() {
     <div className="sheet socials">
       <header className="page-heading">
         <h1>Socials</h1>
-        <p>Different corners, same chaddytwiceover.</p>
+        <p>Find my videos, posts, and code.</p>
       </header>
       <ul className="profiles">
-        {SOCIAL_LINKS.map(({ id, label, handle, href }) => (
+        {SOCIAL_LINKS.map(({ id, label, action, handle, href }) => (
           <li key={href}>
             <a href={href} target="_blank" rel="noopener noreferrer">
               <span className="profile-lead">
                 <span className="social-icon-wrap social-icon-lg">
                   <SocialIcon platform={id} />
                 </span>
-                <span className="platform">{label}</span>
+                <span className="platform">{label}<small>{action}</small></span>
               </span>
               <span className="profile-right">
                 <span className="handle">{handle}</span>

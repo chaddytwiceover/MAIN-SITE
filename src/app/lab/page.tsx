@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Lab', description: 'The complete cat
 export default function LabPage() {
   return (
     <div className="sheet catalog">
-      <header className="page-heading"><h1>Lab</h1><p>Games and interactive work by chaddytwiceover.</p></header>
+      <header className="page-heading"><h1>Lab</h1><p>Pick a game and play it in your browser.</p></header>
       <section className="catalog-grid" aria-label="Projects">
         {labProjects.filter(p => !p.hidden).map((project, i) => (
           <article key={project.slug} className="catalog-entry">

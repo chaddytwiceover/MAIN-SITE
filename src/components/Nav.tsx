@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import GlobalShaderCanvas from './GlobalShaderCanvas'
 
 const links = [
   { href: '/', label: 'Home' },
@@ -14,7 +13,6 @@ export default function Nav() {
   const pathname = usePathname()
   return (
     <>
-      <GlobalShaderCanvas />
       <header className="site-header sheet">
         <Link className="signature" href="/">
           <span className="signature-mark" aria-hidden="true" />
@@ -30,12 +28,6 @@ export default function Nav() {
               </Link>
             )
           })}
-          <div className="micro-equalizer" title="Stereo Audio Engine" aria-hidden="true">
-            <span className="micro-bar" />
-            <span className="micro-bar" />
-            <span className="micro-bar" />
-            <span className="micro-bar" />
-          </div>
         </nav>
       </header>
     </>
