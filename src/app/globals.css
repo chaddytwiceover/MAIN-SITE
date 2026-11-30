@@ -139,7 +139,7 @@ main { flex: 1; }
 @media (max-width: 680px) {
   .catalog-grid { grid-template-columns: 1fr; }
   .cover { grid-template-columns: 1fr; }
-  .disc-stage { position: absolute; width: 70%; right: -28%; top: 8%; z-index: -1; opacity: .76; }
+  .disc-stage { position: absolute; width: min(48%, 200px); right: -11%; top: 13%; z-index: -1; opacity: .76; }
   .intro { max-width: min(34ch,85%); }
   .site-header { min-height: 64px; }
   .signature { font-size: 1.05rem; }
