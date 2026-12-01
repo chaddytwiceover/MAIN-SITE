@@ -5,15 +5,16 @@ export type SocialPlatform = 'tiktok' | 'instagram' | 'x' | 'github'
 export interface SocialItem {
   id: SocialPlatform
   label: string
+  action: string
   handle: string
   href: string
 }
 
 export const SOCIAL_LINKS: SocialItem[] = [
-  { id: 'tiktok', label: 'TikTok', handle: '@chaddytwiceover', href: 'https://www.tiktok.com/@chaddytwiceover' },
-  { id: 'instagram', label: 'Instagram', handle: '@chaddytwiceover', href: 'https://www.instagram.com/chaddytwiceover/' },
-  { id: 'x', label: 'Twitter / X', handle: '@chaddytwiceover', href: 'https://x.com/chaddytwiceover' },
-  { id: 'github', label: 'GitHub', handle: 'chaddytwiceover', href: 'https://github.com/chaddytwiceover' },
+  { id: 'tiktok', action: 'Watch short videos', label: 'TikTok', handle: '@chaddytwiceover', href: 'https://www.tiktok.com/@chaddytwiceover' },
+  { id: 'instagram', action: 'Browse photos and reels', label: 'Instagram', handle: '@chaddytwiceover', href: 'https://www.instagram.com/chaddytwiceover/' },
+  { id: 'x', action: 'Read posts and replies', label: 'Twitter / X', handle: '@chaddytwiceover', href: 'https://x.com/chaddytwiceover' },
+  { id: 'github', action: 'Explore the source code', label: 'GitHub', handle: 'chaddytwiceover', href: 'https://github.com/chaddytwiceover' },
 ]
 
 export function SocialIcon({ platform, className = 'social-svg' }: { platform: SocialPlatform; className?: string }) {

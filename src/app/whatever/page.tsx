@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import WhateverContent from './WhateverContent';
 
 export const metadata: Metadata = {
-  title: 'Whatever',
+  title: 'Build notes',
   description: 'Thoughts, logs, and random updates.',
 };
 

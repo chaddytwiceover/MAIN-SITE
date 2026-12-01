@@ -78,7 +78,6 @@ export const labProjects: LabProject[] = [
     status: 'live',
     demoUrl: '/lab/simon-says/',
     gameUrl: 'https://simon-says-neon.vercel.app/',
-    sourceUrl: 'https://github.com/chaddytwiceover'
   },
   {
     slug: 'tic-tac-toe',

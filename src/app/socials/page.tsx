@@ -8,25 +8,19 @@ export const metadata: Metadata = {
 
 export default function SocialsPage() {
   return (
-    <div className="sheet socials">
-      <header className="page-heading">
-        <h1>Socials</h1>
-        <p>Different corners, same chaddytwiceover.</p>
+    <div className="socials">
+      <header>
+        <span className="disc" aria-hidden="true" />
+        <h1>Twice Over</h1>
+        <p className="handle">@chaddytwiceover</p>
       </header>
       <ul className="profiles">
-        {SOCIAL_LINKS.map(({ id, label, handle, href }) => (
+        {SOCIAL_LINKS.map(({ id, label, action, href }) => (
           <li key={href}>
             <a href={href} target="_blank" rel="noopener noreferrer">
-              <span className="profile-lead">
-                <span className="social-icon-wrap social-icon-lg">
-                  <SocialIcon platform={id} />
-                </span>
-                <span className="platform">{label}</span>
-              </span>
-              <span className="profile-right">
-                <span className="handle">{handle}</span>
-                <span className="social-arrow" aria-hidden="true">&nearr;</span>
-              </span>
+              <SocialIcon platform={id} />
+              <span className="platform">{label}<small>{action}</small></span>
+              <span className="social-arrow" aria-hidden="true">&nearr;</span>
             </a>
           </li>
         ))}
