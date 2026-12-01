@@ -20,7 +20,7 @@ export default function SocialsPage() {
             <a href={href} target="_blank" rel="noopener noreferrer">
               <SocialIcon platform={id} />
               <span className="platform">{label}<small>{action}</small></span>
-              <span className="social-arrow" aria-hidden="true">&nearr;</span>
+              <span className="social-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
