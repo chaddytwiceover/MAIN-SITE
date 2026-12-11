@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import PlatinumDisc from '@/components/PlatinumDisc'
+import PressedDisc from '@/components/PressedDisc'
 
 export default function HomePage() {
   return (
@@ -11,7 +11,7 @@ export default function HomePage() {
           <p className="intro">Creating stuff for fun. Games and interactive experiments you can play in your browser.</p>
           <Link className="press" href="/lab/">Browse the games <span aria-hidden="true">→</span></Link>
         </div>
-        <PlatinumDisc />
+        <PressedDisc />
       </div>
       <div className="sleeve-links">
         <Link href="/whatever/">Read the build notes <span aria-hidden="true">↗</span></Link>

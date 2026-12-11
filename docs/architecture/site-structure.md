@@ -26,7 +26,7 @@ The site uses the Next.js App Router on Vercel. Current content pages are preren
 
 Route files are Server Components by default. Interactive pages use client components for animations and game controls. Shared components live in `src/components/`; reduced-motion support lives in `src/lib/useSafeAnimation.ts`.
 
-Homepage styling is scoped through `src/app/home.module.css`. Shared CSS and the homepage navigation/footer palette are in `src/app/globals.css`. The animated Three.js background is disabled on the homepage and game player routes.
+All live styling, including the Neorealist design tokens, is in `src/app/globals.css`.
 
 ## Build and hosting
 

@@ -59,11 +59,11 @@ export default function GamePlayer({ title, url }: { title: string; url: string 
 
   return (
     <div ref={playerRef} className={`lab-game-player ${expanded ? 'lab-game-player-expanded' : ''}`}>
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-bg px-3 py-2">
-        <button type="button" onClick={focusGame} className="min-h-11 px-3 font-mono text-xs font-bold text-text hover:text-accent">
+      <div className="player-bar">
+        <button type="button" onClick={focusGame}>
           Focus game
         </button>
-        <button ref={fullscreenButtonRef} type="button" onClick={toggleFullscreen} aria-pressed={expanded} className="min-h-11 px-3 font-mono text-xs font-bold text-text hover:text-accent">
+        <button ref={fullscreenButtonRef} type="button" onClick={toggleFullscreen} aria-pressed={expanded}>
           {expanded ? 'Exit full screen' : 'Play full screen'}
         </button>
       </div>
@@ -71,7 +71,7 @@ export default function GamePlayer({ title, url }: { title: string; url: string 
         ref={iframeRef}
         title={title}
         src={url}
-        className="min-h-0 w-full flex-1 border-0 bg-[#1c1612]"
+        className="player-screen"
         allow="autoplay; fullscreen; gamepad"
         allowFullScreen
         loading="eager"
