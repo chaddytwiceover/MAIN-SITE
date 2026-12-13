@@ -10,16 +10,16 @@ const fragmentShader = `
     vec2 p = vUv * 2.0 - 1.0;
     float r = length(p);
     float a = atan(p.y, p.x);
-    float angle = a + dot(light, vec2(.36, .24)) + .12 * sin(time);
-    float beam = pow(abs(cos(angle * 2.0 + .4)), 5.0);
-    float grooves = sin(r * 1100.0) * .035;
-    vec3 silver = mix(vec3(.14, .18, .25), vec3(.92, .96, 1.), beam);
-    silver += .20 * cos(angle * 3.0 + r * 4.0 + vec3(.2, 1.5, 2.8));
-    silver += grooves + .10 * sin(7.0 * angle);
+    float angle = a + dot(light, vec2(.38, .26)) + .10 * sin(time);
+    float beam = pow(abs(cos(angle * 2.0 + .45)), 4.0);
+    float grooves = sin(r * 960.0) * .014;
+    vec3 pearl = mix(vec3(.86, .87, .89), vec3(.995, .995, 1.0), beam);
+    pearl += .052 * cos(angle * 3.0 + r * 3.6 + vec3(.15, 1.65, 3.05));
+    pearl += grooves + .022 * sin(6.0 * angle);
     float hub = smoothstep(.27, .285, r);
-    silver = mix(vec3(.48, .54, .63) + .24 * beam, silver, hub);
-    silver += .35 * exp(-180.0 * abs(r - .28));
-    gl_FragColor = vec4(silver, 1.0);
+    pearl = mix(vec3(.91, .92, .94) + .06 * beam, pearl, hub);
+    pearl -= .08 * exp(-190.0 * abs(r - .28));
+    gl_FragColor = vec4(clamp(pearl, 0.0, 1.0), 1.0);
   }`
 
 export default function PlatinumDisc() {
