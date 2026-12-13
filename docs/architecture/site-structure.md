@@ -10,8 +10,7 @@ The site uses the Next.js App Router on Vercel. Current content pages are preren
 | `/lab/` | Lab catalog |
 | `/lab/[slug]/` | Playable game embed and project details |
 | `/whatever/` | Notes and build updates |
-| `/socials/` | Social profiles and contact links |
-| `/guestbook/` | Email-based guestbook invitation |
+| `/socials/` | Linktree-style social links hub |
 | `/pricing/` | Services and pricing |
 
 `src/app/robots.ts` generates `robots.txt`; `src/app/sitemap.ts` generates the sitemap. Static files live in `public/`.
