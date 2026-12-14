@@ -10,7 +10,7 @@ export default function SocialsPage() {
   return (
     <section className="socials" aria-labelledby="links-heading">
       <header>
-        <span className="disc" aria-hidden="true" />
+        <span className="orbital-emblem" aria-hidden="true" />
         <h1 id="links-heading">twice over</h1>
         <p className="handle">@chaddytwiceover</p>
       </header>

@@ -2,8 +2,9 @@ import { posts } from '@/lib/posts'
 
 export default function WhateverContent() {
   return (
-    <section className="sheet">
-      <header className="page-heading">
+    <section className="spatial-page spatial-page-narrow">
+      <header className="spatial-header">
+        <p className="spatial-kicker">03 // workbench</p>
         <h1>build notes</h1>
         <p>From the workbench of chaddytwiceover.</p>
       </header>
