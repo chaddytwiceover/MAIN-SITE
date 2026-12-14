@@ -25,7 +25,7 @@ describe('EntryGate', () => {
     jest.useRealTimers()
   })
 
-  it('counts progress from 0% to 100%, unlocks Enter site, and persists entry in sessionStorage', () => {
+  it('counts progress from 0% to 100%, unlocks Enter portal, and persists entry in sessionStorage', () => {
     render(
       <>
         <EntryGate />
@@ -36,7 +36,7 @@ describe('EntryGate', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(document.body.style.overflow).toBe('hidden')
 
-    const button = screen.getByRole('button', { name: /Initializing/i })
+    const button = screen.getByRole('button', { name: /Calibrating/i })
     expect(button).toBeDisabled()
     expect(screen.getByText('000%')).toBeInTheDocument()
 
@@ -44,14 +44,14 @@ describe('EntryGate', () => {
       jest.advanceTimersByTime(1000)
     })
 
-    const enterButton = screen.getByRole('button', { name: /Enter site/i })
+    const enterButton = screen.getByRole('button', { name: /Enter portal/i })
     expect(enterButton).toBeEnabled()
     expect(enterButton).toHaveFocus()
     expect(screen.getByText('100%')).toBeInTheDocument()
 
     fireEvent.click(enterButton)
     act(() => {
-      jest.advanceTimersByTime(300)
+      jest.advanceTimersByTime(350)
     })
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -85,7 +85,7 @@ describe('EntryGate', () => {
       jest.advanceTimersByTime(10)
     })
 
-    const enterButton = screen.getByRole('button', { name: /Enter site/i })
+    const enterButton = screen.getByRole('button', { name: /Enter portal/i })
     expect(enterButton).toBeEnabled()
 
     fireEvent.click(enterButton)
