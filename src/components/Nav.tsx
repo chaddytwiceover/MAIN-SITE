@@ -4,39 +4,32 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const links = [
-  { id: 'nav-home', href: '/', label: 'Home' },
-  { id: 'nav-lab', href: '/lab/', label: 'Lab' },
-  { id: 'nav-notes', href: '/whatever/', label: 'Notes' },
-  { id: 'nav-links', href: '/socials/', label: 'Links' },
+  { href: '/', label: 'Home' },
+  { href: '/lab/', label: 'Lab' },
+  { href: '/socials/', label: 'Socials' },
 ]
 
 export default function Nav() {
   const pathname = usePathname()
   return (
-    <header className="dock-wrap">
-      <div className="spatial-dock">
-        <Link id="nav-brand" className="dock-brand" href="/" aria-label="twice over — Home">
-          <span className="dock-orb" aria-hidden="true" />
-          <span className="dock-brand-text">twice over</span>
+    <>
+      <header className="site-header sheet">
+        <Link className="signature" href="/">
+          <span className="signature-mark" aria-hidden="true" />
+          <span>chaddytwiceover</span>
         </Link>
-        <span className="dock-divider" aria-hidden="true" />
-        <nav className="dock-nav" aria-label="Primary navigation">
-          {links.map(({ id, href, label }) => {
+        <nav aria-label="Primary navigation">
+          {links.map(({ href, label }) => {
             const current = pathname === href || pathname + '/' === href
             const section = href !== '/' && pathname.startsWith(href)
             return (
-              <Link
-                id={id}
-                key={href}
-                href={href}
-                aria-current={current ? 'page' : section ? 'location' : undefined}
-              >
+              <Link key={href} href={href} aria-current={current ? 'page' : section ? 'location' : undefined}>
                 {label}
               </Link>
             )
           })}
         </nav>
-      </div>
-    </header>
+      </header>
+    </>
   )
 }

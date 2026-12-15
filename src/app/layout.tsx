@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import EntryGate from '@/components/EntryGate'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -36,16 +35,13 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f5f5f2',
+  themeColor: '#F0ECE4',
 }
-
-const ENTRY_SESSION_SCRIPT = `try{if(sessionStorage.getItem('twiceover:entered')==='1'){document.documentElement.dataset.entered='true'}}catch(e){}`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: ENTRY_SESSION_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -61,7 +57,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <EntryGate />
         <Nav />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />

@@ -2,31 +2,29 @@ import type { Metadata } from 'next'
 import { SOCIAL_LINKS, SocialIcon } from '@/components/SocialIcons'
 
 export const metadata: Metadata = {
-  title: 'Links',
+  title: 'Socials',
   description: 'Find chaddytwiceover around the internet.',
 }
 
 export default function SocialsPage() {
   return (
-    <section className="socials" aria-labelledby="links-heading">
+    <div className="socials">
       <header>
-        <span className="orbital-emblem" aria-hidden="true" />
-        <h1 id="links-heading">twice over</h1>
+        <span className="disc" aria-hidden="true" />
+        <h1>Twice Over</h1>
         <p className="handle">@chaddytwiceover</p>
       </header>
       <ul className="profiles">
-        {SOCIAL_LINKS.map(({ id, label, href }) => (
+        {SOCIAL_LINKS.map(({ id, label, action, href }) => (
           <li key={href}>
-            <a id={`social-link-${id}`} href={href} target="_blank" rel="noopener noreferrer">
-              <span className="social-badge" aria-hidden="true">
-                <SocialIcon platform={id} />
-              </span>
-              <span className="platform">{label}</span>
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              <SocialIcon platform={id} />
+              <span className="platform">{label}<small>{action}</small></span>
               <span className="social-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   )
 }

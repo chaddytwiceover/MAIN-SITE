@@ -4,7 +4,7 @@ My corner of the internet: games, experiments, notes, and social links.
 
 Live site: [twiceover.dev](https://twiceover.dev)
 
-The Contact Sheet portfolio uses Next.js App Router, React, TypeScript, Tailwind CSS, and locally served Anton and IBM Plex Mono. The site deploys to Vercel using its Next.js integration; the domain is registered with Name.com. See `package.json` for dependency versions.
+The Contact Sheet portfolio uses Next.js App Router, React, TypeScript, Tailwind CSS, and locally served Instrument Serif, Inter and IBM Plex Mono. The site deploys to Vercel using its Next.js integration; the domain is registered with Name.com. See `package.json` for dependency versions.
 
 ## Local development
 
@@ -34,7 +34,7 @@ Build before using the preview server. Set `PORT` to override its default port.
 ## Where to edit
 
 - `src/app/page.tsx` and `src/components/ProjectFrames.tsx`: featured game, paired stills, and selected work.
-- `src/app/globals.css`: Contact Sheet layout, typography, responsive frame controls, and game shell.
+- `src/app/globals.css`: Neorealist design tokens (see `docs/design/color-system.md`), Contact Sheet layout, typography, and game shell.
 - `src/lib/lab-projects.ts`: project order, captions, responsive image dimensions, launch labels, and embed URLs.
 - `src/lib/posts.ts`: notes displayed on `/whatever`.
 - `src/app/socials/page.tsx`: the four profile destinations.

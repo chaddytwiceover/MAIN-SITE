@@ -14,7 +14,7 @@ The site uses Next.js 16, React 19, TypeScript, and Node.js 22 or later. `packag
 - Tailwind CSS v4 through `@tailwindcss/postcss` and `postcss.config.mjs`.
 - Scoped CSS Modules for the bento homepage, plus shared `src/app/globals.css`.
 - Framer Motion for page transitions and interactive elements.
-- Three.js for the background on supporting pages; disabled on the homepage and game routes.
+- No WebGL: the homepage disc is drawn in CSS.
 - Local system font stacks with no external font download requirement.
 
 ## Quality checks
