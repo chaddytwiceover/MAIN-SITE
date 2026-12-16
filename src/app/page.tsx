@@ -1,21 +1,28 @@
 import Link from 'next/link'
-import PressedDisc from '@/components/PressedDisc'
+import ShaderCanvas from '@/components/ShaderCanvas'
 
 export default function HomePage() {
   return (
-    <section className="sheet sleeve">
-      <div className="cover">
-        <div className="cover-copy">
-          <p className="byline">by chaddytwiceover</p>
-          <h1 className="masthead">twice<br />over<span>.</span></h1>
+    <section className="sheet home">
+      <div className="hero card">
+        <div className="hero-copy">
+          <p className="tag">by chaddytwiceover</p>
+          <h1 className="masthead">Twice<br />Over<span>.</span></h1>
           <p className="intro">Creating stuff for fun. Games and interactive experiments you can play in your browser.</p>
-          <Link className="press" href="/lab/">Browse the games <span aria-hidden="true">→</span></Link>
+          <div className="hero-actions">
+            <Link className="btn btn-primary" href="/lab/">Browse the games <span aria-hidden="true">→</span></Link>
+            <Link className="btn" href="/socials/">Find me <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
-        <PressedDisc />
+        <div className="hero-window">
+          <div className="window-bar" aria-hidden="true"><i /><i /><i /><span>shader.frag</span></div>
+          <ShaderCanvas variant="hero" />
+        </div>
       </div>
-      <div className="sleeve-links">
-        <Link href="/whatever/">Read the build notes <span aria-hidden="true">↗</span></Link>
-        <Link href="/socials/">Find my profiles <span aria-hidden="true">↗</span></Link>
+      <div className="home-tiles">
+        <Link className="tile tile-yellow" href="/lab/"><span className="tile-num">01</span>Lab<span aria-hidden="true">→</span></Link>
+        <Link className="tile tile-pink" href="/whatever/"><span className="tile-num">02</span>Build notes<span aria-hidden="true">→</span></Link>
+        <Link className="tile tile-blue" href="/socials/"><span className="tile-num">03</span>Socials<span aria-hidden="true">→</span></Link>
       </div>
     </section>
   )
