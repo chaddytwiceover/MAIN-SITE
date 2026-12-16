@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export type ShaderVariant = 'backdrop' | 'hero' | 'orb'
 
@@ -109,8 +109,28 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
   return shader
 }
 
-export default function ShaderCanvas({ variant, className }: { variant: ShaderVariant; className?: string }) {
+const SMALL_SCREEN = '(max-width: 760px)'
+
+/**
+ * `still` draws one frame and stops, as under reduced motion.
+ * `stillOnSmallScreens` does the same whenever the viewport matches SMALL_SCREEN.
+ */
+export default function ShaderCanvas({ variant, className, still = false, stillOnSmallScreens = false }: {
+  variant: ShaderVariant; className?: string; still?: boolean; stillOnSmallScreens?: boolean
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [smallScreen, setSmallScreen] = useState(false)
+
+  useEffect(() => {
+    if (!stillOnSmallScreens) return
+    const query = window.matchMedia(SMALL_SCREEN)
+    const update = () => setSmallScreen(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [stillOnSmallScreens])
+
+  const frozen = still || (stillOnSmallScreens && smallScreen)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -148,7 +168,7 @@ export default function ShaderCanvas({ variant, className }: { variant: ShaderVa
     const uTime = gl.getUniformLocation(program, 'u_time')
     const uMouse = gl.getUniformLocation(program, 'u_mouse')
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduceMotion = frozen || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mouse = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 }
     let frame = 0
     let visible = true
@@ -209,7 +229,7 @@ export default function ShaderCanvas({ variant, className }: { variant: ShaderVa
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
     }
-  }, [variant])
+  }, [variant, frozen])
 
   return <canvas ref={canvasRef} className={`shader shader-${variant} ${className ?? ''}`} aria-hidden="true" />
 }

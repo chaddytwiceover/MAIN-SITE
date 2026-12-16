@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import ShaderCanvas from '@/components/ShaderCanvas'
+import BackdropShader from '@/components/BackdropShader'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <ShaderCanvas variant="backdrop" />
+        <BackdropShader />
         <Nav />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />

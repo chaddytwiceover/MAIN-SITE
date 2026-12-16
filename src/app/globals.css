@@ -160,7 +160,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 
 /* Page headings */
 .page-heading { padding-block: clamp(28px, 5vw, 60px); }
-.page-heading h1 {
+.page-heading h1, .game-shell h1 {
   display: inline-block; padding: .15em .3em .1em; background: var(--yellow);
   border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
@@ -228,7 +228,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 
 /* Game page */
 .game-shell { padding-block: 2rem; }
-.game-shell h1 { margin-top: 1.6rem; font-size: clamp(2.2rem, 5vw, 4rem); }
+.game-shell h1 { display: block; width: fit-content; margin-top: 1.6rem; font-size: clamp(2.2rem, 5vw, 4rem); }
 .game-shell > p { display: block; width: fit-content; margin-top: 1rem; }
 .game-links, .lab-game-player { margin-top: 1.2rem; }
 .text-link {
