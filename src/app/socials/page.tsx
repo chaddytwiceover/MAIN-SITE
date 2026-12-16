@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SOCIAL_LINKS, SocialIcon } from '@/components/SocialIcons'
+import ShaderCanvas from '@/components/ShaderCanvas'
 
 export const metadata: Metadata = {
   title: 'Socials',
@@ -9,18 +10,18 @@ export const metadata: Metadata = {
 export default function SocialsPage() {
   return (
     <div className="socials">
-      <header>
-        <span className="disc" aria-hidden="true" />
+      <header className="card socials-card">
+        <span className="avatar"><ShaderCanvas variant="orb" /></span>
         <h1>Twice Over</h1>
         <p className="handle">@chaddytwiceover</p>
       </header>
-      <ul className="profiles">
-        {SOCIAL_LINKS.map(({ id, label, action, href }) => (
+      <ul className="pills">
+        {SOCIAL_LINKS.map(({ id, label, href }) => (
           <li key={href}>
-            <a href={href} target="_blank" rel="noopener noreferrer">
+            <a className={`pill pill-${id}`} href={href} target="_blank" rel="noopener noreferrer">
               <SocialIcon platform={id} />
-              <span className="platform">{label}<small>{action}</small></span>
-              <span className="social-arrow" aria-hidden="true">↗</span>
+              <span className="pill-label">{label}</span>
+              <span className="pill-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))}

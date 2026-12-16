@@ -3,6 +3,9 @@ const nextConfig = {
   images: { unoptimized: true },
   trailingSlash: true,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: '/guestbook/:path*', destination: '/', permanent: true }]
+  },
   turbopack: {
     root: __dirname,
   },
