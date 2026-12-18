@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export type ShaderVariant = 'backdrop' | 'hero' | 'orb'
 
@@ -119,19 +119,6 @@ export default function ShaderCanvas({ variant, className, still = false, stillO
   variant: ShaderVariant; className?: string; still?: boolean; stillOnSmallScreens?: boolean
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [smallScreen, setSmallScreen] = useState(false)
-
-  useEffect(() => {
-    if (!stillOnSmallScreens) return
-    const query = window.matchMedia(SMALL_SCREEN)
-    const update = () => setSmallScreen(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [stillOnSmallScreens])
-
-  const frozen = still || (stillOnSmallScreens && smallScreen)
-
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -141,10 +128,14 @@ export default function ShaderCanvas({ variant, className, still = false, stillO
       return
     }
 
+    delete canvas.dataset.fallback
     const vs = compile(gl, gl.VERTEX_SHADER, VERTEX)
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAGMENTS[variant])
     const program = gl.createProgram()
     if (!vs || !fs || !program) {
+      if (vs) gl.deleteShader(vs)
+      if (fs) gl.deleteShader(fs)
+      if (program) gl.deleteProgram(program)
       canvas.dataset.fallback = 'true'
       return
     }
@@ -152,6 +143,9 @@ export default function ShaderCanvas({ variant, className, still = false, stillO
     gl.attachShader(program, fs)
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      gl.deleteProgram(program)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
       canvas.dataset.fallback = 'true'
       return
     }
@@ -168,10 +162,13 @@ export default function ShaderCanvas({ variant, className, still = false, stillO
     const uTime = gl.getUniformLocation(program, 'u_time')
     const uMouse = gl.getUniformLocation(program, 'u_mouse')
 
-    const reduceMotion = frozen || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const screenQuery = stillOnSmallScreens ? window.matchMedia(SMALL_SCREEN) : null
+    const isStill = () => still || motionQuery.matches || screenQuery?.matches === true
     const mouse = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 }
-    let frame = 0
-    let visible = true
+    let frame: number | null = null
+    let visible = typeof IntersectionObserver === 'undefined'
+    let sizeDirty = true
     const start = performance.now()
 
     const resize = () => {
@@ -186,50 +183,83 @@ export default function ShaderCanvas({ variant, className, still = false, stillO
     }
 
     const draw = (now: number) => {
-      resize()
+      if (sizeDirty) {
+        resize()
+        sizeDirty = false
+      }
       mouse.x += (mouse.tx - mouse.x) * 0.08
       mouse.y += (mouse.ty - mouse.y) * 0.08
       gl.uniform2f(uRes, canvas.width, canvas.height)
-      gl.uniform1f(uTime, reduceMotion ? 12 : (now - start) / 1000)
+      gl.uniform1f(uTime, isStill() ? 12 : (now - start) / 1000)
       gl.uniform2f(uMouse, mouse.x, mouse.y)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
-    const loop = (now: number) => {
+    const canDraw = () => visible && !document.hidden
+
+    function schedule() {
+      if (frame === null && canDraw()) frame = requestAnimationFrame(loop)
+    }
+
+    function loop(now: number) {
+      frame = null
+      if (!canDraw()) return
       draw(now)
-      if (visible && !reduceMotion) frame = requestAnimationFrame(loop)
+      if (!isStill()) schedule()
+    }
+
+    const cancel = () => {
+      if (frame !== null) cancelAnimationFrame(frame)
+      frame = null
+    }
+
+    const sync = () => {
+      if (canDraw()) schedule()
+      else cancel()
     }
 
     const onPointer = (e: PointerEvent) => {
+      if (!canDraw() || isStill()) return
       const rect = canvas.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
       mouse.tx = (e.clientX - rect.left) / rect.width
       mouse.ty = 1 - (e.clientY - rect.top) / rect.height
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      const was = visible
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
-      if (visible && !was && !reduceMotion) frame = requestAnimationFrame(loop)
-      if (!visible) cancelAnimationFrame(frame)
+      sync()
     })
-    observer.observe(canvas)
+    observer?.observe(canvas)
 
-    const onResize = () => { if (reduceMotion) draw(performance.now()) }
+    const onResize = () => {
+      sizeDirty = true
+      schedule()
+    }
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onResize)
+    resizeObserver?.observe(canvas)
     window.addEventListener('resize', onResize)
-    if (variant === 'hero') window.addEventListener('pointermove', onPointer)
-    frame = requestAnimationFrame(loop)
+    document.addEventListener('visibilitychange', sync)
+    motionQuery.addEventListener('change', sync)
+    screenQuery?.addEventListener('change', sync)
+    if (variant === 'hero') window.addEventListener('pointermove', onPointer, { passive: true })
+    sync()
 
     return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
+      cancel()
+      observer?.disconnect()
+      resizeObserver?.disconnect()
       window.removeEventListener('resize', onResize)
-      window.removeEventListener('pointermove', onPointer)
+      document.removeEventListener('visibilitychange', sync)
+      motionQuery.removeEventListener('change', sync)
+      screenQuery?.removeEventListener('change', sync)
+      if (variant === 'hero') window.removeEventListener('pointermove', onPointer)
       gl.deleteProgram(program)
       gl.deleteShader(vs)
       gl.deleteShader(fs)
       gl.deleteBuffer(buffer)
     }
-  }, [variant, frozen])
+  }, [variant, still, stillOnSmallScreens])
 
   return <canvas ref={canvasRef} className={`shader shader-${variant} ${className ?? ''}`} aria-hidden="true" />
 }
