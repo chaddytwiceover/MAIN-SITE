@@ -20,9 +20,9 @@ export default function HomePage() {
         </div>
       </div>
       <div className="home-tiles">
-        <Link className="tile tile-yellow" href="/lab/"><span className="tile-num">01</span>Lab<span aria-hidden="true">→</span></Link>
-        <Link className="tile tile-pink" href="/whatever/"><span className="tile-num">02</span>Build notes<span aria-hidden="true">→</span></Link>
-        <Link className="tile tile-blue" href="/socials/"><span className="tile-num">03</span>Socials<span aria-hidden="true">→</span></Link>
+        <Link className="tile tile-lilac" href="/lab/"><span className="tile-num">01</span>Lab<span aria-hidden="true">→</span></Link>
+        <Link className="tile tile-blush" href="/whatever/"><span className="tile-num">02</span>Build notes<span aria-hidden="true">→</span></Link>
+        <Link className="tile tile-periwinkle" href="/socials/"><span className="tile-num">03</span>Socials<span aria-hidden="true">→</span></Link>
       </div>
     </section>
   )

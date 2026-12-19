@@ -27,12 +27,15 @@ float fbm(vec2 p) {
   for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; }
   return v;
 }
+// Winter pastel palette; keep in step with the tokens in globals.css.
+const vec3 INK = vec3(0.106, 0.141, 0.2);    // #1B2433 navy ink
+const vec3 PAPER = vec3(0.953, 0.969, 0.988); // #F3F7FC snow
 vec3 palette(float t) {
-  vec3 c0 = vec3(1.0, 0.957, 0.878);   // paper
-  vec3 c1 = vec3(1.0, 0.824, 0.247);   // yellow
-  vec3 c2 = vec3(1.0, 0.373, 0.635);   // pink
-  vec3 c3 = vec3(0.302, 0.380, 1.0);   // blue
-  vec3 c4 = vec3(0.235, 0.808, 0.675); // mint
+  vec3 c0 = PAPER;
+  vec3 c1 = vec3(0.847, 0.808, 0.965); // #D8CEF6 lilac
+  vec3 c2 = vec3(0.961, 0.784, 0.851); // #F5C8D9 blush
+  vec3 c3 = vec3(0.686, 0.753, 0.961); // #AFC0F5 periwinkle
+  vec3 c4 = vec3(0.741, 0.918, 0.878); // #BDEAE0 frost
   if (t < 0.2) return c0;
   if (t < 0.4) return c1;
   if (t < 0.6) return c2;
@@ -51,11 +54,11 @@ void main() {
   float f = fbm(uv * 1.2 + 1.8 * q + vec2(t * 0.6, -t));
   float bands = 6.0;
   float b = floor(f * bands) / bands;
-  vec3 col = mix(vec3(1.0, 0.957, 0.878), palette(fract(b * 1.7 + 0.1)), 0.55);
+  vec3 col = mix(PAPER, palette(fract(b * 1.7 + 0.1)), 0.8);
   float edge = abs(fract(f * bands) - 0.5);
-  col = mix(vec3(0.0), col, smoothstep(0.0, 0.04, 0.5 - edge));
+  col = mix(INK, col, smoothstep(0.0, 0.04, 0.5 - edge));
   vec2 g = fract(gl_FragCoord.xy / 22.0) - 0.5;
-  col = mix(col, vec3(0.0), (1.0 - smoothstep(0.06, 0.1, length(g))) * 0.35);
+  col = mix(col, INK, (1.0 - smoothstep(0.06, 0.1, length(g))) * 0.35);
   gl_FragColor = vec4(col, 1.0);
 }
 `,
@@ -75,9 +78,9 @@ void main() {
   vec2 gv = fract(cell) - 0.5;
   float shade = fbm(floor(cell) * 0.08 + t * 0.5);
   float dotR = 0.12 + shade * 0.36;
-  col = mix(col, vec3(0.0), 1.0 - smoothstep(dotR - 0.04, dotR, length(gv)));
+  col = mix(col, INK, 1.0 - smoothstep(dotR - 0.04, dotR, length(gv)));
   float ring = abs(d - 0.18 - 0.03 * sin(u_time * 2.0));
-  col = mix(vec3(0.0), col, smoothstep(0.008, 0.016, ring));
+  col = mix(INK, col, smoothstep(0.008, 0.016, ring));
   col *= 0.92 + 0.08 * uv.y;
   gl_FragColor = vec4(col, 1.0);
 }
@@ -89,7 +92,7 @@ void main() {
   float a = atan(p.y, p.x), r = length(p);
   float swirl = fbm(vec2(a * 1.5 + u_time * 0.6, r * 5.0 - u_time * 0.8));
   vec3 col = palette(fract(floor(swirl * 5.0) / 5.0 + 0.2));
-  col = mix(col, vec3(0.0), smoothstep(0.47, 0.48, fract(r * 6.0 - u_time * 0.5)) * 0.9);
+  col = mix(col, INK, smoothstep(0.47, 0.48, fract(r * 6.0 - u_time * 0.5)) * 0.9);
   gl_FragColor = vec4(col, 1.0);
 }
 `,
