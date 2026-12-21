@@ -125,7 +125,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   font: 900 clamp(3rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.045em; text-transform: uppercase;
 }
 .masthead { font-size: clamp(4.5rem, 11vw, 9.5rem); line-height: .82; margin: 1.2rem 0 1.2rem; }
-.masthead span { color: var(--blush); -webkit-text-stroke: 3px var(--ink); }
+.masthead-dot { color: var(--blush); -webkit-text-stroke: 3px var(--ink); }
 .intro { max-width: 36ch; font-size: clamp(1.02rem, 1.5vw, 1.2rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
 .hero-window {
@@ -187,7 +187,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 .catalog-entry .project-action::after { content: '→'; }
 
 /* Stills */
-.frames { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 10px; }
+.frames { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--frame-gap); --frame-gap: 10px; }
 .frame { min-width: 0; margin: 0; }
 .exposure { overflow: hidden; background: var(--ink); border: var(--border); border-radius: 8px; }
 .exposure picture, .exposure img { display: block; width: 100%; height: auto; }
@@ -277,4 +277,46 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .project-action, .tile, .pill { transition: none; }
+}
+
+/*
+ * Motion: fast, physical, hard stops. Entrances are CSS-only and fill backwards, so once
+ * they finish the element's own hover and press transforms apply again.
+ */
+@keyframes slam {
+  from { opacity: 0; transform: scale(1.4) rotate(-3deg); }
+  60% { opacity: 1; transform: scale(.96); }
+}
+@keyframes dot-drop {
+  from { opacity: 0; transform: translateY(-1.1em); }
+  45% { opacity: 1; transform: translateY(0) scale(1.15, .8); }
+  70% { transform: translateY(-.18em); }
+}
+@keyframes pop { from { opacity: 0; transform: scale(.85); box-shadow: 0 0 0 var(--ink); } }
+@keyframes land { from { opacity: 0; transform: translate(6px, 28px); box-shadow: 0 0 0 var(--ink); } }
+/* The two stills trade places, so each slot plays as a two-frame animation. */
+@keyframes flip-first { 0%, 49.9% { transform: translateX(calc(100% + var(--frame-gap))); } 50%, 100% { transform: none; } }
+@keyframes flip-second { 0%, 49.9% { transform: translateX(calc(-100% - var(--frame-gap))); } 50%, 100% { transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slam, .masthead-dot { display: inline-block; }
+  .slam { transform-origin: 0 100%; animation: slam 320ms ease-out 60ms backwards; }
+  .slam-second { animation-delay: 200ms; }
+  .masthead-dot { transform-origin: 50% 100%; animation: dot-drop 380ms ease-out 420ms backwards; }
+  .hero-window { animation: pop 340ms cubic-bezier(.2, 1.4, .4, 1) 480ms backwards; }
+
+  .tile, .catalog-entry, .pill {
+    animation: land 340ms cubic-bezier(.2, 1.4, .4, 1) calc(var(--start, 60ms) + var(--i, 0) * 50ms) backwards;
+  }
+  .home-tiles { --start: 520ms; }
+  .tile:nth-child(2), .catalog-entry:nth-child(2), .pills li:nth-child(2) { --i: 1; }
+  .tile:nth-child(3), .catalog-entry:nth-child(3), .pills li:nth-child(3) { --i: 2; }
+  .catalog-entry:nth-child(n+4), .pills li:nth-child(n+4) { --i: 3; }
+
+  .catalog-entry:has(:focus-visible) .frame:first-child:nth-last-child(2) { animation: flip-first 900ms infinite; }
+  .catalog-entry:has(:focus-visible) .frame:last-child:nth-child(2) { animation: flip-second 900ms infinite; }
+  @media (hover: hover) {
+    .catalog-entry:hover .frame:first-child:nth-last-child(2) { animation: flip-first 900ms infinite; }
+    .catalog-entry:hover .frame:last-child:nth-child(2) { animation: flip-second 900ms infinite; }
+  }
 }

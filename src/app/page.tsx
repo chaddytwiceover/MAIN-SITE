@@ -7,7 +7,10 @@ export default function HomePage() {
       <div className="hero card">
         <div className="hero-copy">
           <p className="tag">by chaddytwiceover</p>
-          <h1 className="masthead">Twice<br />Over<span>.</span></h1>
+          <h1 className="masthead">
+            <span className="slam">Twice</span><br />
+            <span className="slam slam-second">Over</span><span className="masthead-dot">.</span>
+          </h1>
           <p className="intro">Creating stuff for fun. Games and interactive experiments you can play in your browser.</p>
           <div className="hero-actions">
             <Link className="btn btn-primary" href="/lab/">Browse the games <span aria-hidden="true">→</span></Link>
