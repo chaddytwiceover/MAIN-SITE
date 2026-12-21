@@ -7,7 +7,7 @@ The site uses Next.js 16, React 19, TypeScript, and Node.js 22 or later. `packag
 - Next.js App Router, with `trailingSlash: true` and Vercel's native Next.js build.
 - React Server Components for static content; client components for interactions.
 - TypeScript with strict checks and `@/` mapped to `src/`.
-- Lab metadata in `src/lib/lab-projects.ts`; notes in `src/lib/posts.ts`.
+- Lab metadata in `src/lib/lab-projects.ts`.
 
 ## Presentation
 

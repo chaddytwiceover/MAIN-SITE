@@ -31,7 +31,7 @@ npm run preview
 
 Open http://localhost:3003. `npm start` uses port 3000. Both commands serve the production `.next/` build. Do not set `output: 'export'` or restore the old `out/` postbuild scripts.
 
-Check the homepage, lab catalog, each game page, socials, notes, pricing, robots.txt, sitemap.xml, and an unknown route. Test game input, fullscreen entry/exit, and mobile orientation separately; a successful build does not validate external game availability or gameplay.
+Check the homepage, lab catalog, each game page, socials, pricing, robots.txt, sitemap.xml, and an unknown route. Test game input, fullscreen entry/exit, and mobile orientation separately; a successful build does not validate external game availability or gameplay.
 
 ## Domain at Name.com
 

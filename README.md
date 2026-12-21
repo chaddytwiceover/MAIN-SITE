@@ -1,6 +1,6 @@
 # chaddytwiceover
 
-My corner of the internet: games, experiments, notes, and social links.
+My corner of the internet: games, experiments, and social links.
 
 Live site: [twiceover.dev](https://twiceover.dev)
 
@@ -36,7 +36,6 @@ Build before using the preview server. Set `PORT` to override its default port.
 - `src/app/page.tsx` and `src/components/ProjectFrames.tsx`: featured game, paired stills, and selected work.
 - `src/app/globals.css`: Neorealist design tokens (see `docs/design/color-system.md`), Contact Sheet layout, typography, and game shell.
 - `src/lib/lab-projects.ts`: project order, captions, responsive image dimensions, launch labels, and embed URLs.
-- `src/lib/posts.ts`: notes displayed on `/whatever`.
 - `src/app/socials/page.tsx`: the four profile destinations.
 - `src/components/`: shared navigation, project presentation, and the iframe game player.
 - `public/contact/`: matched WebP stills captured from the running games.

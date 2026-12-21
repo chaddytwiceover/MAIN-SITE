@@ -4,7 +4,10 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   async redirects() {
-    return [{ source: '/guestbook/:path*', destination: '/', permanent: true }]
+    return [
+      { source: '/guestbook/:path*', destination: '/', permanent: true },
+      { source: '/whatever/:path*', destination: '/', permanent: true },
+    ]
   },
   turbopack: {
     root: __dirname,

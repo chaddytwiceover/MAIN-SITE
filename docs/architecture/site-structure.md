@@ -6,10 +6,9 @@ The site uses the Next.js App Router on Vercel. Current content pages are preren
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Minimalist bento homepage with introduction, featured games, latest note, and social links |
+| `/` | Minimalist bento homepage with introduction, featured games, and social links |
 | `/lab/` | Lab catalog |
 | `/lab/[slug]/` | Playable game embed and project details |
-| `/whatever/` | Notes and build updates |
 | `/socials/` | Social profiles and contact links |
 | `/pricing/` | Services and pricing |
 
@@ -18,8 +17,6 @@ The site uses the Next.js App Router on Vercel. Current content pages are preren
 ## Content
 
 `src/lib/lab-projects.ts` is the single game registry, used by the homepage, lab catalog, and generated game routes. Update its tags, status, metadata, or embed URLs there.
-
-`src/lib/posts.ts` holds notes. The homepage selects the most recent entry by date.
 
 ## Components and styles
 
