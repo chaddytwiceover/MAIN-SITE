@@ -251,9 +251,12 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 .player-bar button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
 .player-screen { flex: 1; min-height: 0; width: 100%; border: 0; background: var(--ink); }
 .lab-game-player-expanded, .lab-game-player:fullscreen {
-  position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none;
+  position: fixed; inset: 0; z-index: 1000; margin: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
+
+/* main is its own layer, below the header and level with the footer. Lift all of it while a game fills the screen. */
+main:has(.lab-game-player-expanded) { z-index: 1000; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
@@ -264,6 +267,22 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   .signature > span:last-child { display: none; }
   .site-header nav a { padding: .45rem .55rem; }
   .site-footer { flex-wrap: wrap; }
+}
+/* Phones, upright or sideways: the game runs edge to edge and fills the screen below the header. */
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  .lab-game-player:not(.lab-game-player-expanded, :fullscreen) {
+    height: calc(100svh - 84px); min-height: 260px; margin-inline: calc(50% - 50vw); scroll-margin-top: 84px;
+    border-inline: 0; border-radius: 0; box-shadow: none;
+  }
+  .player-bar { padding-block: .3rem; }
+}
+@media (pointer: coarse) {
+  .player-bar button:first-child { display: none; } /* a tap already focuses the game */
+  .player-bar button { margin-left: auto; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .player-bar { padding-block: 2px 5px; }
+  .player-bar button { min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .project-action, .tile, .pill { transition: none; }
