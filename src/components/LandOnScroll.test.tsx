@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import LandOnScroll from './LandOnScroll'
 
-let notify: (entries: { target: Element; isIntersecting: boolean }[]) => void
+let notify: (entries: { target: Element; isIntersecting: boolean; intersectionRatio: number }[]) => void
 const observer = { observe: jest.fn(), unobserve: jest.fn(), disconnect: jest.fn() }
 
 function renderCards() {
@@ -43,11 +43,21 @@ describe('LandOnScroll', () => {
     const first = screen.getByTestId('below-1')
     const second = screen.getByTestId('below-2')
 
-    act(() => notify([{ target: first, isIntersecting: true }, { target: second, isIntersecting: false }]))
+    act(() => notify([{ target: first, isIntersecting: true, intersectionRatio: 0.2 }, { target: second, isIntersecting: false, intersectionRatio: 0 }]))
 
     expect(first).not.toHaveAttribute('data-land')
     expect(observer.unobserve).toHaveBeenCalledWith(first)
     expect(second).toHaveAttribute('data-land', 'waiting')
+  })
+
+  it('keeps a card waiting while only its edge is on screen', () => {
+    renderCards()
+    const card = screen.getByTestId('below-1')
+
+    act(() => notify([{ target: card, isIntersecting: true, intersectionRatio: 0.02 }]))
+
+    expect(card).toHaveAttribute('data-land', 'waiting')
+    expect(observer.unobserve).not.toHaveBeenCalled()
   })
 
   it('staggers cards that arrive together', () => {
@@ -55,7 +65,7 @@ describe('LandOnScroll', () => {
     const first = screen.getByTestId('below-1')
     const second = screen.getByTestId('below-2')
 
-    act(() => notify([{ target: first, isIntersecting: true }, { target: second, isIntersecting: true }]))
+    act(() => notify([{ target: first, isIntersecting: true, intersectionRatio: 0.2 }, { target: second, isIntersecting: true, intersectionRatio: 0.2 }]))
 
     expect(first.style.getPropertyValue('--i')).toBe('0')
     expect(second.style.getPropertyValue('--i')).toBe('1')
