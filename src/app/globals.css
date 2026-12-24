@@ -271,7 +271,8 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 
 /*
  * Motion: fast, physical, hard stops. Entrances are CSS-only and fill backwards, so once
- * they finish the element's own hover and press transforms apply again.
+ * they finish the element's own hover and press transforms apply again. LandOnScroll holds
+ * back lab cards that start below the screen; releasing one restarts its entrance.
  */
 @keyframes slam {
   from { opacity: 0; transform: scale(1.4) rotate(-3deg); }
@@ -302,6 +303,8 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   .tile:nth-child(2), .catalog-entry:nth-child(2), .pills li:nth-child(2) { --i: 1; }
   .catalog-entry:nth-child(3), .pills li:nth-child(3) { --i: 2; }
   .catalog-entry:nth-child(n+4), .pills li:nth-child(n+4) { --i: 3; }
+  .catalog-entry[data-land="waiting"] { animation: none; }
+  @media screen { .catalog-entry[data-land="waiting"] { opacity: 0; } }
 
   .catalog-entry:has(:focus-visible) .frame:first-child:nth-last-child(2) { animation: flip-first 900ms infinite; }
   .catalog-entry:has(:focus-visible) .frame:last-child:nth-child(2) { animation: flip-second 900ms infinite; }
