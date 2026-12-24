@@ -72,10 +72,10 @@ export default function GamePlayer({ title, url }: { title: string; url: string 
         title={title}
         src={url}
         className="player-screen"
-        allow="autoplay; fullscreen; gamepad"
+        allow="autoplay; fullscreen; gamepad; clipboard-write"
         allowFullScreen
         loading="eager"
-        sandbox="allow-scripts allow-same-origin"
+        sandbox="allow-scripts allow-same-origin allow-forms"
       />
     </div>
   )

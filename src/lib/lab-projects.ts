@@ -24,6 +24,24 @@ export interface LabProject {
 
 export const labProjects: LabProject[] = [
   {
+    slug: 'oval-or-bust',
+    title: 'Oval or Bust',
+    description: "Create a candidate, survive the debates and election night, then try to run the country.",
+    stills: {
+      prefix: 'oval', small: 320, width: 640, height: 640,
+      frames: [
+        { caption: 'Outside the White House', alt: 'A smiling cartoon candidate stands on the path to the White House as fireworks go off.' },
+        { caption: 'Election night', alt: 'A tile map of the states fills in red and blue. The count reads 164 to 221 with five states too close to call.' },
+      ],
+    },
+    techNotes: "Single-file React game with a seeded election engine, deployed on Vercel.",
+    featured: true,
+    tags: ['React', 'TypeScript', 'Vite'],
+    status: 'live',
+    demoUrl: '/lab/oval-or-bust/',
+    gameUrl: 'https://oval-or-bust.vercel.app/',
+  },
+  {
     slug: 'flowerquest',
     title: "Monnie's Flower Quest",
     description: "Collect flowers, dodge garden pests and open the gate to the next patch.",
