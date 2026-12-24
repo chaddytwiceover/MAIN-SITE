@@ -14,7 +14,7 @@ describe('GamePlayer', () => {
     render(<GamePlayer title="Flower Quest" url="https://flowerquest.vercel.app/" />)
     const frame = screen.getByTitle('Flower Quest') as HTMLIFrameElement
     jest.spyOn(frame.contentWindow!, 'focus').mockImplementation(() => {})
-    expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin')
+    expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms')
     expect(frame).toHaveAttribute('src', 'https://flowerquest.vercel.app/')
 
     fireEvent.click(screen.getByRole('button', { name: 'Play full screen' }))
