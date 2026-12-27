@@ -24,6 +24,24 @@ export interface LabProject {
 
 export const labProjects: LabProject[] = [
   {
+    slug: 'independent',
+    title: 'Independent',
+    description: "Start a record label with $100,000. Scout artists, sign deals and put out records against three rival labels.",
+    stills: {
+      prefix: 'independent', small: 320, width: 640, height: 640,
+      frames: [
+        { caption: 'The bedroom studio', alt: 'A cartoon recording studio at sunset, with buttons for artists, charts, releases and finances.' },
+        { caption: 'Scouting artists', alt: 'Two unsigned artists, Vesper and Velour, with their estimated talent, fans and asking price.' },
+      ],
+    },
+    techNotes: "Seeded record label simulation in React with a Three.js office and saves in the browser, deployed on Vercel.",
+    featured: true,
+    tags: ['React', 'TypeScript', 'Three.js', 'Vite'],
+    status: 'live',
+    demoUrl: '/lab/independent/',
+    gameUrl: 'https://independent-game-ashen.vercel.app/',
+  },
+  {
     slug: 'oval-or-bust',
     title: 'Oval or Bust',
     description: "Create a candidate, survive the debates and election night, then try to run the country.",

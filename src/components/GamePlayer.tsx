@@ -75,7 +75,7 @@ export default function GamePlayer({ title, url }: { title: string; url: string 
         allow="autoplay; fullscreen; gamepad; clipboard-write"
         allowFullScreen
         loading="eager"
-        sandbox="allow-scripts allow-same-origin allow-forms"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
       />
     </div>
   )
