@@ -73,7 +73,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .tag, .site-header nav a, .site-footer, .handle, .btn, .project-action, .text-link,
-.frame figcaption, .player-bar button, .window-bar, .tile-num {
+.frame figcaption, .player-bar button, .player-bar a, .window-bar, .tile-num {
   font: 700 .78rem/1.45 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
 }
 .tag {
@@ -242,13 +242,13 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
   padding: .45rem .6rem; background: var(--lilac); border-bottom: var(--border);
 }
-.player-bar button {
-  min-height: 44px; padding-inline: .9rem; color: var(--ink); background: var(--white);
+.player-bar button, .player-bar a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: .9rem; color: var(--ink); background: var(--white);
   border: var(--border); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
 }
-.player-bar button:hover { background: var(--blush); }
-.player-bar button:active { transform: translate(3px, 3px); box-shadow: none; }
-.player-bar button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.bar-icon { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.player-bar button:hover, .player-bar a:hover { background: var(--blush); }
+.player-bar button:active, .player-bar a:active { transform: translate(3px, 3px); box-shadow: none; }
 .player-screen { flex: 1; min-height: 0; width: 100%; border: 0; background: var(--ink); }
 .lab-game-player-expanded, .lab-game-player:fullscreen {
   position: fixed; inset: 0; z-index: 1000; margin: 0; width: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none;
@@ -257,6 +257,13 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 
 /* main is its own layer, below the header and level with the footer. Lift all of it while a game fills the screen. */
 main:has(.lab-game-player-expanded) { z-index: 1000; }
+/* Nothing the game covers should take keyboard focus. */
+body:has(.lab-game-player-expanded) :is(.site-header, .site-footer),
+.game-shell:has(.lab-game-player-expanded) > :not(.lab-game-player) { visibility: hidden; }
+/* While playing, the bar gives its height to the game. */
+.lab-game-player-expanded .player-bar { flex-wrap: nowrap; justify-content: flex-start; padding-block: 3px 6px; }
+.lab-game-player-expanded .player-bar > * { min-height: 38px; }
+.lab-game-player-expanded .player-bar > :last-child { margin-left: auto; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
@@ -274,15 +281,14 @@ main:has(.lab-game-player-expanded) { z-index: 1000; }
     height: calc(100svh - 84px); min-height: 260px; margin-inline: calc(50% - 50vw); scroll-margin-top: 84px;
     border-inline: 0; border-radius: 0; box-shadow: none;
   }
-  .player-bar { padding-block: .3rem; }
-}
-@media (pointer: coarse) {
-  .player-bar button:first-child { display: none; } /* a tap already focuses the game */
-  .player-bar button { margin-left: auto; }
 }
 @media (max-height: 500px) and (pointer: coarse) {
-  .player-bar { padding-block: 2px 5px; }
-  .player-bar button { min-height: 34px; }
+  .lab-game-player-expanded { flex-direction: row; }
+  .lab-game-player-expanded .player-bar { flex-direction: column; padding: 6px 7px 6px 4px; border-bottom: 0; border-right: var(--border); }
+  .lab-game-player-expanded .player-bar > * { justify-content: center; width: 44px; min-height: 44px; padding: 0; }
+  .lab-game-player-expanded .player-bar > :last-child { margin: auto 0 0; }
+  .lab-game-player-expanded .bar-icon { display: block; }
+  .lab-game-player-expanded .bar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .project-action, .tile, .pill { transition: none; }
