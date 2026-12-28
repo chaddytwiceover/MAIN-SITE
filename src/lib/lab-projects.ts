@@ -24,6 +24,25 @@ export interface LabProject {
 
 export const labProjects: LabProject[] = [
   {
+    slug: 'ascent',
+    title: 'Ascent',
+    description: "Join a flight agency as an intern. Build rockets, call how high they'll go, then launch and see how close you came.",
+    stills: {
+      prefix: 'ascent', small: 320, width: 640, height: 640,
+      frames: [
+        { caption: 'First Flight', alt: 'A checkered rocket climbs past its launch tower, with time, altitude and speed readouts beside it.' },
+        { caption: 'The hangar', alt: 'A finished rocket on its stand, next to a check showing that its thrust beats its weight.' },
+      ],
+    },
+    techNotes: "Rocket career game in React with a physics-based flight simulation, Three.js launches and saves in the browser, deployed on Vercel.",
+    featured: true,
+    tags: ['React', 'TypeScript', 'Three.js', 'Vite'],
+    status: 'live',
+    demoUrl: '/lab/ascent/',
+    gameUrl: 'https://ascent-roan-three.vercel.app/',
+    sourceUrl: 'https://github.com/chaddytwiceover/ASCENT',
+  },
+  {
     slug: 'independent',
     title: 'Independent',
     description: "Start a record label with $100,000. Scout artists, sign deals and put out records against three rival labels.",
