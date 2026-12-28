@@ -73,7 +73,7 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
   background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .tag, .site-header nav a, .site-footer, .handle, .btn, .project-action, .text-link,
-.frame figcaption, .player-bar button, .player-bar a, .window-bar, .tile-num {
+.frame figcaption, .player-bar button, .player-bar a {
   font: 700 .78rem/1.45 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
 }
 .tag {
@@ -115,48 +115,23 @@ main { flex: 1; position: relative; z-index: 1; padding-bottom: 2rem; }
 }
 
 /* Home */
-.home { padding-top: clamp(24px, 4vw, 48px); }
+.home {
+  display: grid; place-items: center;
+  min-height: calc(100svh - 190px);
+  padding-block: clamp(24px, 5vw, 56px);
+}
 .hero {
-  display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(20px, 3vw, 40px);
-  padding: clamp(20px, 4vw, 52px); box-shadow: var(--shadow-lg);
+  width: min(100%, 36rem);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem;
+  padding: clamp(24px, 4.5vw, 48px); box-shadow: var(--shadow-lg);
 }
-.hero-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-.masthead, .page-heading h1, .game-shell h1 {
-  font: 900 clamp(3rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.045em; text-transform: uppercase;
-}
-.masthead { font-size: clamp(4.5rem, 11vw, 9.5rem); line-height: .82; margin: 1.2rem 0 1.2rem; }
-.masthead-dot { color: var(--blush); -webkit-text-stroke: 3px var(--ink); }
-.intro { max-width: 36ch; font-size: clamp(1.02rem, 1.5vw, 1.2rem); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
-.hero-window {
-  display: flex; flex-direction: column; min-height: 340px; overflow: hidden;
-  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--periwinkle);
-}
-.hero-window .shader { flex: 1; min-height: 0; }
-.window-bar {
-  display: flex; align-items: center; gap: 6px; padding: .45rem .7rem;
-  background: var(--white); border-bottom: var(--border);
-}
-.window-bar i { width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; background: var(--blush); }
-.window-bar i:nth-child(2) { background: var(--lilac); }
-.window-bar i:nth-child(3) { background: var(--frost); }
-.window-bar span { margin-left: auto; }
-
-.home-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
-.tile {
-  display: flex; align-items: center; gap: .9rem; padding: 1.2rem 1.3rem; color: var(--ink);
-  font: 800 clamp(1.3rem, 2.2vw, 1.8rem)/1 var(--font-display); letter-spacing: -.02em; text-transform: uppercase;
-  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
-  transition: transform 90ms ease, box-shadow 90ms ease;
-}
-.tile > span:last-child { margin-left: auto; }
-.tile:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }
-.tile:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
-.tile-num { padding: .2rem .45rem; background: var(--white); border: 2px solid var(--ink); border-radius: 6px; }
-.tile-lilac { background: var(--lilac); }
-.tile-periwinkle { background: var(--periwinkle); }
+.hero .tag { margin: 0; }
+.intro { margin: 0; max-width: 36ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
 
 /* Page headings */
+.page-heading h1, .game-shell h1 {
+  font: 900 clamp(3rem, 7vw, 6rem)/.9 var(--font-display); letter-spacing: -.045em; text-transform: uppercase;
+}
 .page-heading { padding-block: clamp(28px, 5vw, 60px); }
 .page-heading h1, .game-shell h1 {
   display: inline-block; padding: .15em .3em .1em; background: var(--lilac);
@@ -259,9 +234,6 @@ main:has(.lab-game-player) { z-index: 1000; }
 body:has(.lab-game-player) :is(.site-header, .site-footer) { visibility: hidden; }
 
 @media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-window { min-height: 240px; }
-  .home-tiles { grid-template-columns: 1fr; }
   .catalog-grid { grid-template-columns: 1fr; }
   .site-header { padding-left: .7rem; }
   .signature > span:last-child { display: none; }
@@ -278,7 +250,7 @@ body:has(.lab-game-player) :is(.site-header, .site-footer) { visibility: hidden;
   .bar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .project-action, .tile, .pill { transition: none; }
+  .btn, .project-action, .pill { transition: none; }
 }
 
 /*
@@ -286,33 +258,16 @@ body:has(.lab-game-player) :is(.site-header, .site-footer) { visibility: hidden;
  * they finish the element's own hover and press transforms apply again. LandOnScroll holds
  * back lab cards that start below the screen; releasing one restarts its entrance.
  */
-@keyframes slam {
-  from { opacity: 0; transform: scale(1.4) rotate(-3deg); }
-  60% { opacity: 1; transform: scale(.96); }
-}
-@keyframes dot-drop {
-  from { opacity: 0; transform: translateY(-1.1em); }
-  45% { opacity: 1; transform: translateY(0) scale(1.15, .8); }
-  70% { transform: translateY(-.18em); }
-}
-@keyframes pop { from { opacity: 0; transform: scale(.85); box-shadow: 0 0 0 var(--ink); } }
 @keyframes land { from { opacity: 0; transform: translate(6px, 28px); box-shadow: 0 0 0 var(--ink); } }
 /* The two stills trade places, so each slot plays as a two-frame animation. */
 @keyframes flip-first { 0%, 49.9% { transform: translateX(calc(100% + var(--frame-gap))); } 50%, 100% { transform: none; } }
 @keyframes flip-second { 0%, 49.9% { transform: translateX(calc(-100% - var(--frame-gap))); } 50%, 100% { transform: none; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .slam, .masthead-dot { display: inline-block; }
-  .slam { transform-origin: 0 100%; animation: slam 320ms ease-out 60ms backwards; }
-  .slam-second { animation-delay: 200ms; }
-  .masthead-dot { transform-origin: 50% 100%; animation: dot-drop 380ms ease-out 420ms backwards; }
-  .hero-window { animation: pop 340ms cubic-bezier(.2, 1.4, .4, 1) 480ms backwards; }
-
-  .tile, .catalog-entry, .pill {
+  .hero, .catalog-entry, .pill {
     animation: land 340ms cubic-bezier(.2, 1.4, .4, 1) calc(var(--start, 60ms) + var(--i, 0) * 50ms) backwards;
   }
-  .home-tiles { --start: 520ms; }
-  .tile:nth-child(2), .catalog-entry:nth-child(2), .pills li:nth-child(2) { --i: 1; }
+  .catalog-entry:nth-child(2), .pills li:nth-child(2) { --i: 1; }
   .catalog-entry:nth-child(3), .pills li:nth-child(3) { --i: 2; }
   .catalog-entry:nth-child(n+4), .pills li:nth-child(n+4) { --i: 3; }
   .catalog-entry[data-land="waiting"] { animation: none; }
