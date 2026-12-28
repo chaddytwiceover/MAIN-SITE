@@ -40,6 +40,7 @@ export const labProjects: LabProject[] = [
     status: 'live',
     demoUrl: '/lab/ascent/',
     gameUrl: 'https://ascent-roan-three.vercel.app/',
+    sourceUrl: 'https://github.com/chaddytwiceover/ASCENT',
   },
   {
     slug: 'independent',
