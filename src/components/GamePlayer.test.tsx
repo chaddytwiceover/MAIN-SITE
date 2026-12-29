@@ -29,6 +29,14 @@ describe('GamePlayer', () => {
     expect(document.body.style.overflow).toBe('auto')
   })
 
+  it('always offers the game in a new tab', () => {
+    render(<GamePlayer title="Game" url="https://flowerquest.vercel.app/" />)
+    const link = screen.getByRole('link', { name: 'Open in new tab' })
+    expect(link).toHaveAttribute('href', 'https://flowerquest.vercel.app/')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
   it('switches its label with native fullscreen', async () => {
     setFullscreen(true)
     const request = jest.fn().mockResolvedValue(undefined)

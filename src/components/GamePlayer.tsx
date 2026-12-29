@@ -51,6 +51,10 @@ export default function GamePlayer({ title, url }: { title: string; url: string 
     <div ref={playerRef} className="lab-game-player">
       <div className="player-bar">
         {!fullscreen && <Link href="/lab/"><BarLabel icon="M20 12H4m7-7-7 7 7 7">Back to Lab</BarLabel></Link>}
+        {/* A frame that fails to load can't be detected from here, so the direct link is always offered. */}
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <BarLabel icon="M14 4h6v6m0-6-9 9M10 6H4v14h14v-6">Open in new tab</BarLabel>
+        </a>
         {fullscreenAvailable && (
           <button type="button" onClick={toggleFullscreen}>
             <BarLabel icon={fullscreen ? 'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5' : 'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5'}>
