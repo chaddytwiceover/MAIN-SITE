@@ -13,6 +13,7 @@ export default function Footer() {
   return (
     <footer className="site-footer sheet">
       <span>© {year} chaddytwiceover</span>
+      <span className="footer-confetti" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
       <span>twice over • made for fun</span>
     </footer>
   )

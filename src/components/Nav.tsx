@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { PartyHat } from './NewYear'
 
 const links = [
   { href: '/', label: 'Home' },
@@ -15,7 +16,7 @@ export default function Nav() {
     <>
       <header className="site-header sheet">
         <Link className="signature" href="/">
-          <span className="signature-mark" aria-hidden="true" />
+          <span className="signature-mark" aria-hidden="true"><PartyHat /></span>
           <span>chaddytwiceover</span>
         </Link>
         <nav aria-label="Primary navigation">
