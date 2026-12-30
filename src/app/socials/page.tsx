@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SOCIAL_LINKS, SocialIcon } from '@/components/SocialIcons'
 import ShaderCanvas from '@/components/ShaderCanvas'
+import { PartyHat } from '@/components/NewYear'
 
 export const metadata: Metadata = {
   title: 'Socials',
@@ -11,7 +12,10 @@ export default function SocialsPage() {
   return (
     <div className="socials">
       <header className="card socials-card">
-        <span className="avatar"><ShaderCanvas variant="orb" /></span>
+        <div className="avatar-wrap">
+          <span className="avatar"><ShaderCanvas variant="orb" /></span>
+          <PartyHat />
+        </div>
         <h1>Twice Over</h1>
         <p className="handle">@chaddytwiceover</p>
       </header>

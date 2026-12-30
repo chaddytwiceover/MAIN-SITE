@@ -1,0 +1,94 @@
+/* New Year 2027 dressing, layered over globals.css. See src/components/NewYear.tsx to retire it. */
+:root { --gold: #FFDD78; }
+
+/* Gold joins the pastels on the accents. */
+.page-heading h1, .new-year-tag { background: var(--gold); }
+.site-header nav a:not([aria-current]):hover { background: var(--gold); }
+
+/* Fireworks */
+.fireworks { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.firework { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); margin: calc(var(--size) / -2); overflow: visible; }
+.firework path { fill: none; stroke-linecap: round; }
+.firework-outline { stroke: var(--ink); stroke-width: 13; }
+.firework-ray { stroke: var(--burst); stroke-width: 6.5; }
+.firework-dot { fill: var(--burst); stroke: var(--ink); stroke-width: 3.25; }
+.firework-1 { --x: 14%; --y: 27%; --size: 230px; --burst: var(--gold); --at: 0s; }
+.firework-2 { --x: 86%; --y: 34%; --size: 260px; --burst: var(--blush); --at: 1.1s; }
+.firework-3 { --x: 22%; --y: 72%; --size: 180px; --burst: var(--white); --at: 2.3s; }
+.firework-4 { --x: 79%; --y: 74%; --size: 210px; --burst: var(--gold); --at: 3.2s; }
+.firework-5 { --x: 5%; --y: 54%; --size: 140px; --burst: var(--blush); --at: 4.1s; }
+.firework-6 { --x: 95%; --y: 60%; --size: 130px; --burst: var(--white); --at: 4.7s; }
+/* A game covers the page, so nothing behind it should keep animating. */
+body:has(.lab-game-player) .fireworks { display: none; }
+
+/* 2027 tiles, stuck over the top edge of the home card */
+.new-year-hero { width: min(100%, 36rem); }
+.new-year-hero .hero { width: 100%; padding-top: clamp(40px, 6vw, 60px); }
+.year-tiles {
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 14px);
+  margin: 0 clamp(14px, 4vw, 32px) -22px;
+}
+.year-tiles span, .year-tiles b {
+  display: grid; place-items: center; background: var(--tile);
+  font: 900 clamp(3.6rem, 17vw, 7.2rem)/1 var(--font-display); letter-spacing: -.045em;
+  border: var(--border); border-radius: var(--radius);
+}
+.year-tiles span { position: relative; aspect-ratio: 5 / 6; box-shadow: var(--shadow); rotate: var(--tilt); }
+.year-tiles span:nth-child(1) { --tile: var(--lilac); --tilt: -4deg; }
+.year-tiles span:nth-child(2) { --tile: var(--frost); --tilt: 2deg; }
+.year-tiles span:nth-child(3) { --tile: var(--blush); --tilt: -2deg; }
+.year-tiles span:nth-child(4) { --tile: var(--gold); --tilt: 5deg; }
+.year-tiles b { position: absolute; inset: -3px; background: var(--ice); visibility: hidden; transform-origin: 0 100%; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: .8rem; }
+.new-year-tag { font-variant-numeric: tabular-nums; }
+
+/* Party hats */
+.party-hat { position: absolute; overflow: visible; }
+.hat-cone { fill: var(--gold); }
+.hat-stripe { fill: none; stroke: var(--periwinkle); stroke-width: 6; }
+.hat-edge { fill: none; stroke: var(--ink); stroke-width: var(--hat-line); stroke-linejoin: round; }
+.hat-pom { fill: var(--blush); stroke: var(--ink); stroke-width: var(--hat-line); }
+.signature-mark { position: relative; }
+.signature-mark .party-hat { --hat-line: 6; width: 17px; left: 5px; top: -18px; rotate: 18deg; }
+.avatar-wrap { position: relative; }
+.avatar-wrap .party-hat { --hat-line: 3.4; width: 3rem; right: -.35rem; top: -2.1rem; rotate: 26deg; }
+.socials-card { padding-top: 3rem; }
+
+/* Confetti along the footer */
+.footer-confetti { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 24px); }
+.footer-confetti i { width: 9px; height: 9px; border: 2px solid var(--ink); background: var(--gold); }
+.footer-confetti i:nth-child(3n+2) { background: var(--blush); border-radius: 50%; }
+.footer-confetti i:nth-child(3n) { background: var(--frost); width: 15px; height: 7px; }
+.footer-confetti i:nth-child(odd) { rotate: 24deg; translate: 0 -5px; }
+.footer-confetti i:nth-child(even) { rotate: -32deg; translate: 0 5px; }
+
+@media (max-width: 760px) {
+  .firework-1 { --x: 12%; --y: 17%; --size: 150px; }
+  .firework-2 { --x: 90%; --y: 24%; --size: 130px; }
+  .firework-3 { --x: 14%; --y: 80%; --size: 130px; }
+  .firework-4 { --x: 86%; --y: 76%; --size: 160px; }
+  .firework-5, .firework-6, .footer-confetti { display: none; }
+}
+
+@keyframes firework {
+  0% { opacity: 0; transform: scale(.08); }
+  1% { opacity: 1; }
+  7% { transform: scale(1.06); }
+  10%, 40% { opacity: 1; transform: none; }
+  48%, 100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes old-year {
+  0%, 30% { visibility: visible; transform: none; }
+  55% { transform: rotate(-16deg); }
+  65% { opacity: 1; transform: rotate(-12deg); }
+  100% { visibility: visible; opacity: 0; transform: translateY(240px) rotate(-50deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .firework { animation: firework 6s cubic-bezier(.2, .8, .3, 1) var(--at) infinite backwards; }
+  .year-tiles span { animation: land 340ms cubic-bezier(.2, 1.4, .4, 1) calc(120ms + var(--i, 0) * 70ms) backwards; }
+  .year-tiles span:nth-child(2) { --i: 1; }
+  .year-tiles span:nth-child(3) { --i: 2; }
+  .year-tiles span:nth-child(4) { --i: 3; }
+  .year-tiles b { animation: old-year 1.5s ease-in 500ms backwards; }
+}
